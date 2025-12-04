@@ -885,12 +885,11 @@ config ARCH_MEDIATEK
 
 config ARCH_MICROCHIPSW
 	bool "Microchip switch SoCs"
-	depends on n
 	select DM
 	select OF_CONTROL
 	imply CMD_DM
 	help
-	  Support for Microchip switch SoCs.
+	  Support for Microchip switch focused SoC-s.
 
 config ARCH_MMP
 	bool "Marvell MMP"
@@ -2479,6 +2478,8 @@ source "arch/arm/mach-imx/Kconfig"
 source "arch/arm/mach-nexell/Kconfig"
 
 source "arch/arm/mach-npcm/Kconfig"
+
+source "arch/arm/mach-microchipsw/Kconfig"
 
 source "board/armltd/total_compute/Kconfig"
 source "board/armltd/corstone1000/Kconfig"
