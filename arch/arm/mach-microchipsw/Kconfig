@@ -1,0 +1,28 @@
+if ARCH_MICROCHIPSW
+
+config SYS_SOC
+	default "microchipsw"
+
+config SYS_VENDOR
+	default "microchip"
+
+choice
+	prompt "Microchip switch SoC select"
+	help
+	  Select the Microchip Ethernet switch SoC family supported by
+	  this U-Boot build.
+
+config TARGET_LAN969X
+	bool "Microchip LAN969x SoC"
+	select ARM64
+	select ARCH_SUPPORT_TFABOOT
+	select DM_SERIAL
+	select DM_GPIO
+	imply OF_UPSTREAM
+	help
+	  Enable support for the Cortex-A53 based Microchip LAN969x
+	  switch SoCs.
+
+endchoice
+
+endif
