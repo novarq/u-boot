@@ -6,9 +6,10 @@
  * OpenSSL can call it with 'dummy-rsa'. The only supported key_id is "dev".
  */
 
-#define OPENSSL_API_COMPAT 0x10101000L
+#include "../../../../include/u-boot/openssl-engine.h"
 
-#include <openssl/engine.h>
+#ifdef OSSL_ENGINE_SUPPORTED
+#define OPENSSL_API_COMPAT 0x10101000L
 
 #define OPENSSL_SUPPRESS_DEPRECATED
 
@@ -147,3 +148,4 @@ static int bind_helper(ENGINE *e, const char *id)
 
 IMPLEMENT_DYNAMIC_CHECK_FN()
 IMPLEMENT_DYNAMIC_BIND_FN(bind_helper)
+#endif
