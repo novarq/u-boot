@@ -883,6 +883,15 @@ config ARCH_MEDIATEK
 	  Support for the MediaTek SoCs family developed by MediaTek Inc.
 	  Please refer to doc/README.mediatek for more information.
 
+config ARCH_MICROCHIPSW
+	bool "Microchip switch SoCs"
+	select DM
+	select OF_CONTROL
+	imply CMD_DM
+	help
+	  Enable support for Microchip Ethernet switch SoCs, including
+	  the LAN969x family.
+
 config ARCH_MMP
 	bool "Marvell MMP"
 	select ARM64
