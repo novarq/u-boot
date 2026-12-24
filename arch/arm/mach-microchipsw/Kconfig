@@ -25,4 +25,15 @@ config TARGET_LAN969X
 
 endchoice
 
+config SYS_BOARD
+	string "Board name"
+	default "lan969x" if TARGET_LAN969X
+	default ""
+	help
+	  Select the board directory used to build the platform support.
+	  The LAN969x target defaults to the shared LAN969x board code.
+
+config SYS_CONFIG_NAME
+	default "lan969x" if TARGET_LAN969X
+
 endif
